@@ -27,7 +27,7 @@ class LLMFirewall:
 
   def scan_output(self, text: str) -> dict:
     results = {
-      "pii_leakage": self.pii_scanner(text),
+      "pii_leakage": self.pii_scanner.scan(text),
       "toxic": self.toxic_scanner.scan(text),
     }
     flagged = any(r["flagged"] for r in results.values())

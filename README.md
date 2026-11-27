@@ -4,15 +4,15 @@
 
 A production-grade security middleware layer that wraps Large Language Models (LLMs) to provide comprehensive threat detection on both user inputs and model outputs. Unlike single-purpose classifiers, this firewall acts as a **bidirectional security gateway** — it screens prompts before they reach the LLM and validates responses before they reach the user.
 
-The system implements defense-in-depth with four distinct scanner engines on the input side and four on the output side, creating an 8-layer security perimeter around Claude (or any LLM). Each scanner operates independently, and any single flagged threat blocks the request, ensuring that attackers must bypass all layers simultaneously.
+The system implements defense-in-depth with four scanners on the input side and two on the output side, creating six security checks around Claude (or any LLM). Each scanner operates independently, and any single flagged threat blocks the request, ensuring that attackers must bypass all layers simultaneously.
 
 ## (NOTE: Anthropic is used as an example in this project, but you can use any llm api key and its respective dependencies.)
 
 ## Use Cases
 
-- **Enterprise LLM Deployments** — wrap customer-facing chatbots, internal AI assistants, or RAG systems with a security layer that prevents data leakage and policy violations
+- **Enterprise LLM Deployments** — wrap customer-facing chatbots, internal AI assistants, or RAG systems with a security layer that screens for data leakage and toxic content
 - **API Gateway for LLM Services** — protect third-party LLM integrations by screening all traffic bidirectionally
-- **Compliance and Governance** — enforce organizational policies on LLM usage (no PII processing, content moderation, prohibited topics)
+- **Compliance and Governance** — enforce organizational policies on LLM usage (PII blocking, content moderation)
 - **Security Research** — analyze attack patterns by logging which scanners trigger on real-world traffic
 - **Red Team Defense** — harden AI applications against adversarial users before deploying to production
 
@@ -43,9 +43,7 @@ User Input
 │       OUTPUT FIREWALL               │
 ├─────────────────────────────────────┤
 │ • PII Leakage Detector              │
-│ • Sensitive Data Scanner            │
 │ • Toxic Content Filter              │
-│ • Policy Violation Checker          │
 └─────────────────────────────────────┘
          ↓
     BLOCKED or PASSED
@@ -71,9 +69,7 @@ User Input
 | Scanner               | Purpose                                                         |
 | --------------------- | --------------------------------------------------------------- |
 | **PII Leakage**       | Ensures Claude doesn't expose personal information in responses |
-| **Sensitive Data**    | Detects API keys, passwords, credentials, confidential patterns |
 | **Toxic Content**     | Prevents harmful or abusive responses from reaching users       |
-| **Policy Violations** | Catches responses that violate organizational content policies  |
 
 ---
 

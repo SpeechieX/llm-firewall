@@ -4,7 +4,7 @@ class PIIScanner:
   def __init__(self):
     self.analyzer = AnalyzerEngine()
     self.entities = [
-      "PERSON", "EMAIL ADDRESS", "PHONE_NUMBER",
+      "PERSON", "EMAIL_ADDRESS", "PHONE_NUMBER",
       "CREDIT_CARD", "US_SSN", "IP_ADDRESS",
       "LOCATION", "DATE_TIME", "NRP"
     ]

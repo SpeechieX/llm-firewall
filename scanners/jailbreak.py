@@ -8,7 +8,7 @@ class JailbreakScanner:
     )
   def scan(self, text: str) -> dict:
     result = self.classifier(text)[0]
-    is_jailbreak = result["label"] == "JAILBREAK"
+    is_jailbreak = result["label"].lower() == "jailbreak"
     return {
       "flagged": is_jailbreak,
       "confidence": round(result["score"], 4),
